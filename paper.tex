@@ -4,14 +4,14 @@
 \definecolor{ink}{HTML}{174965}
 \usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
 \usepackage{fancyhdr}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Fractional graceful labelings}\fancyhead[R]{\small Private draft \quad 1.0}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Fractional graceful labelings}\fancyhead[R]{\small Preprint \quad 1.0}\fancyfoot[C]{\thepage}
 \setlength{\emergencystretch}{2em}
 \setlength{\parskip}{3pt}
 \setcounter{tocdepth}{1}
 \allowdisplaybreaks
 \title{\color{ink}\bfseries Fractional graceful labelings of trees and a linear obstruction to rounding}
 \author{Akram Younso\\{\small Project director and contact}\\{\small\href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}}}
-\date{15 December 2026}
+\date{16 December 2026}
 \widowpenalty=10000
 \clubpenalty=10000
 \begin{document}
@@ -660,10 +660,14 @@ Akram Younso directed the project. AI agents developed the mathematical
 arguments, wrote the exposition and implemented the checks. No independent
 human verification is claimed. The proofs above are mathematical arguments.
 The accompanying Lean file checks the local obstruction and arithmetic for the scaled copies. It does not formalize the probability laws or the global packing algorithm. The executable experiments test finite instances.
+\paragraph{Reproducibility.}
+The \href{https://github.com/Aky-lab/fractional-graceful-labelings/releases/tag/v1.0}{archived computational supplement, version 1.0},
+contains the verification scripts, instructions and scoped formal checks.
+The manuscript and TeX source are licensed under
+\href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.
 \begin{thebibliography}{99}
 
-\bibitem{almost} A. Adamaszek, P. Allen, C. Grosu and J. Hladk\'y.
-\href{https://arxiv.org/abs/1608.01577}{Almost all trees are almost graceful}, 2016.
+\bibitem{almost} A. Adamaszek, P. Allen, C. Grosu and J. Hladk\'y. \href{https://doi.org/10.1002/rsa.20906}{Almost all trees are almost graceful}. Random Structures \& Algorithms 56(4) (2020), 948--987.
 \bibitem{dumas} J. Dumas. \href{https://aixiv.online/html/2612.03218v2}{Almost all trees are graceful}. aiXiv 2612.03218v2, 2026.
 \bibitem{stanley} R. P. Stanley. \href{https://math.mit.edu/~rstan/pubs/pubfiles/66.pdf}{Two poset polytopes}. Discrete and Computational Geometry 1 (1986), 9--23.
 \bibitem{pyke} R. Pyke. \href{https://doi.org/10.1111/j.2517-6161.1965.tb00602.x}{Spacings}. Journal of the Royal Statistical Society B 27 (1965), 395--436.

@@ -22,11 +22,11 @@ The last command rebuilds the PDF with Tectonic. An initial build may download T
 
 Lean proves impossibility of keeping the 17 prescribed lengths at any positive integral scale within the required width, checks both balanced rows and proves the scaled width budget. Probability laws, global packing and the summation over copies remain written proofs. Each exported theorem has an axiom report. No claim of full formalization or independent human review is made.
 
-[Proof audit and literature boundaries](AUDIT.md) gives the checks behind this draft.
+[Proof audit and literature boundaries](AUDIT.md) gives the checks behind this version.
 
 ## Contact
 
-Akram Younso directed this project. AI agents developed the proofs, implementation and exposition. This is a private working manuscript.
+Akram Younso directed this project. AI agents developed the proofs, implementation and exposition. The [version 1.0 archive](https://github.com/Aky-lab/fractional-graceful-labelings/releases/tag/v1.0) includes the verification files. The manuscript and TeX source are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Research support
 
