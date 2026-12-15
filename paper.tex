@@ -1,0 +1,678 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor}
+\definecolor{ink}{HTML}{174965}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Fractional graceful labelings}\fancyhead[R]{\small Private draft \quad 1.0}\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks
+\title{\color{ink}\bfseries Fractional graceful labelings of trees and a linear obstruction to rounding}
+\author{Akram Younso\\{\small Project director and contact}\\{\small\href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}}}
+\date{15 December 2026}
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\maketitle
+\begin{abstract}
+For every tree with any ordered edge fixed at the extreme
+ranks, a uniform distribution on a family of vertex bijections uses
+each length exactly once in expectation. We characterize all edge
+sets on which the joint length law agrees with that of a uniform
+decreasing edge bijection. Every excluded pair has strictly smaller
+expected separation, with an explicit formula for the loss. In a
+different model permitting either sign, two placements can exactly
+balance all ranks while sharing one assignment of lengths that
+requires at least $M/32760$ changes to realize injectively, even
+on subcubic trees with $M$ edges.
+\end{abstract}
+
+\section*{Two exact inventories}
+A graceful labeling of an $m$-edge tree uses every integer from zero to
+$m$ once as a vertex rank, and each positive integer up to $m$ once as
+an absolute edge difference. One can insist on either inventory and
+average the other. We ask how far the resulting probability laws agree,
+even when we name the vertices at zero and $m$ in advance.
+
+For a small example take a path with edges $yo,ob,bx$, pin $o$ at
+zero and $b$ at three. The two possible vertex bijections give the
+two remaining lengths $(1,1)$ and $(2,2)$ in the order $oy,bx$.
+If instead we use the two remaining lengths once each, we get $(1,2)$
+and $(2,1)$. Both experiments put the same uniform distribution on
+each coordinate. The expected separation of the two coordinates is
+zero in the first experiment and one in the second. Section 1 shows
+exactly which observations can make such a distinction on any tree.
+
+The first part studies uniform assignments with a fixed alternation
+of signs. The second part asks a different question about rounding
+two balanced rows when signs are free. We give an obstruction on a
+subcubic tree at every positive multiple of 32,760 edges. Its proof
+uses a general method of reserving disjoint arithmetic progressions
+inside a graceful tree.
+
+\paragraph{Context and methods.}
+An approximate labeling can relax the range while retaining
+injectivity and distinct lengths, as in Adamaszek, Allen, Grosu
+and Hladk\'y~\cite{almost}. Here we keep the range exact and
+average multiplicities. Dumas~\cite{dumas} uses fractional
+matching to construct integral labelings in almost all trees.
+The random objects here are entire bijections of a fixed tree.
+A prescribed ordered edge is allowed even if there is no integral
+labeling with those endpoints. Our use of linear extensions and equal
+simplex volumes is in the setting of Stanley's order polytopes
+\cite{stanley}. The exponential representation of uniform spacings
+is classical~\cite{pyke}. We give the arguments required here
+because the strict part depends on conditioning on the correct
+discrete order. For the construction we use the sorted order of
+vacancies from~\cite{sorted}, proving directly the additional
+degree, protection and order properties needed here.
+
+\part*{I. Local laws}
+
+Let $T$ be a tree with $m\ge1$ edges, rooted at $o$. Optionally fix
+a child $b$ of $o$ as well. Write $p(v)$ for the parent of $v$ and index
+the edges by their child. There are two finite experiments.
+
+\par\noindent$\bullet$ \textbf{V.} Choose a uniform bijection $F:V(T)\to\{0,\ldots,m\}$ in which
+  every vertex is the minimum of its descendant subtree at even depth
+  and the maximum at odd depth. In particular $F(o)=0$. Write
+  $D_v=|F(v)-F(p(v))|$.
+\par\noindent$\bullet$ \textbf{E.} Choose a uniform bijection $D:E(T)\to\{1,\ldots,m\}$ strictly
+  decreasing along paths from the root. Set $F(o)=0$ and integrate
+  $F(v)=F(p(v))+(-1)^{\operatorname{depth}(v)+1}D_v$.
+
+If $b$ was fixed, impose $F(b)=D_b=m$ in both experiments. Experiments
+are uniform on \textbf{named} assignments, with no quotient by automorphisms.
+
+Either experiment gives the same recursion and strict decrease. In V
+the child's whole subtree lies between it and its parent, with equality
+only at the child. In E this containment follows inductively since the
+next step turns and is shorter. In particular every nonroot vertex has
+rank in $[1,m]$ and both experiments have the indicated absolute differences.
+Exactly one of the two bijections is required in each experiment.
+
+
+\section{Local laws and their exact limit}
+
+\textbf{Theorem.} For any vertex $x$, the entire list of lengths on
+$o\leadsto x$ together with the lengths to \textbf{all} children of $x$
+has the same joint distribution in V and E. One may simultaneously
+observe the ranks of all vertices on this path and at those children.
+
+In fact, for any set of edges $J$, discard $b$ if fixed. The following
+conditions on the remaining edges are equivalent.
+
+\par\noindent(1) Their joint length laws agree.
+\par\noindent(2) Each pair of their length laws agrees jointly.
+\par\noindent(3) The two edges in every incomparable pair are siblings, meaning they have the same parent.
+
+For every incomparable nonsibling pair $i,j$ remaining after removal of the pin the strict inequality is always in the
+same direction,
+
+\begin{equation*}
+ \mathbb E_{\rm V}|D_i-D_j| < \mathbb E_{\rm E}|D_i-D_j|.
+ \tag{1}
+\end{equation*}
+
+In particular for \textbf{every} tree and \textbf{any ordered edge} prescribed
+at $0,m$, there is a distribution on vertex bijections such that
+each length occurs exactly once in expectation. Conversely in E each
+rank occurs once in expectation. These are simultaneous assertions about
+all the first moments. More strongly, no sum of arbitrary real functions
+of the indicated path and terminal star observations can strictly
+separate the two finite experiments. Their vectors of local pattern
+frequencies have a common convex combination, the uniform average.
+
+
+\subsection*{Proof of equality}
+
+In the unpinned case let $s_v$ count the vertices at and below $v$.
+Both samples have size
+
+\begin{equation*}
+                 \frac{m!}{\prod_{v\ne o}s_v}.
+\end{equation*}
+
+Indeed split $\{1,\ldots,m\}$ into the sets for the children of $o$,
+of their specified sizes. The top of each set takes the maximum. Recurse
+on the remaining sets, reversing the sense of the order in V each time.
+Multiplying multinomial coefficients proves the formula. With a pin,
+remove $o,b$ and distribute $\{1,\ldots,m-1\}$ among the remaining
+rooted components. The same formula holds with numerator $(m-1)!$
+and the factor $s_b$ omitted. Initial sets with a given size vector
+are uniform, and the distributions inside them are independent given
+the partition.
+
+Here is the conditional rule along a specified path. Suppose the
+available ranks in coordinates pointing into the current subtree
+are a uniform $k$-subset of $\{1,\ldots,h-1\}$. In V measure these
+coordinates from the current parent in the direction of the turn,
+and in E take the length ranks themselves. The first length in the
+subtree is the largest member $a$. Conditional on $a$, the other
+$k-1$ members form a uniform subset of $\{1,\ldots,a-1\}$. Reflect
+them by $t\mapsto a-t$ in V and keep them in E. Both give the same
+uniform sampling rule for the new parent. Partitioning this subset
+uniformly among the children gives the same joint law of their maxima.
+Following just one child, its own set is again uniform of its size
+in $\{1,\ldots,a-1\}$.
+
+At the root start with $h=m+1$ without a pin. With a pin the first
+length on $ob$ is deterministic. The other children of $o$ and the
+children of $b$ receive sets from the uniform partition of the $m-1$
+interior ranks. For the latter group reflect all its sets together
+by $t\mapsto m-t$ in V. \textbf{Each group separately} has the required
+joint law, by symmetry of the partition. No joint independence of
+these groups is used. This proves the path assertion, including either
+possible terminal star at the two anchors. In particular the argument need not condition on the
+other child maxima when following a given child. Doing so could
+bias the subset inside the chosen child. Along a path we condition
+only on the successive path lengths, partition jointly at the
+terminal vertex, and sum out the unobserved siblings at all earlier
+vertices. The vertex ranks are functions
+of the path lengths. Condition 3 implies containment in such a path
+with terminal star, by considering the maximal selected edges. This
+proves $3\Rightarrow1\Rightarrow2$. In detail, if there
+is a unique maximal edge all the others are ancestors of it.
+Otherwise the maximal edges are siblings and the remaining edges
+lie on their common ancestral path. The empty family is automatic.
+The deterministic pinned length can always be restored.
+
+Taking one edge at a time and summing its probability of having
+length $d$ gives one since every E order uses $d$ once. Applying
+the same argument to the path ending at a single vertex and summing
+over vertices proves the rank assertion. For local pattern frequencies,
+write every component as an indicator of a specified pattern.
+The equal expectations give a common point of the two convex hulls,
+which rules out strict separation by a linear functional.
+
+
+\subsection*{Proof of strictness}
+
+Pass temporarily to real lengths in $(0,1)$, strictly decreasing along
+ancestry. Set $D_b=1$ if pinned. Use normalized Lebesgue measure on
+the open domain of the free coordinates. Integration to real vertex ranks
+has triangular matrix with diagonal entries $\pm1$ in ancestry order,
+even after fixing $b$. It maps this domain bijectively to the real
+version of the inequalities in V, by the same nesting argument as
+above. Ties in either set of coordinates have measure zero.
+
+A uniform point in either domain is obtained by sampling its admissible
+discrete bijection and replacing the free ranks by sorted independent
+uniform points of $(0,1)$. Indeed each allowed ordering occupies an
+equal-volume simplex. Let $H=m+1$ without a pin and $H=m$ with one.
+For example in a pinned sample there are $m-1$ free
+coordinates. The volume of each simplex is $1/(m-1)!$ independently
+of its ordering. The inverse linear map simply takes signed endpoint
+differences with the signs fixed by depth. Thus no order-dependent
+Jacobian is present. Each of the $H$ spacings including the two ends has mean $1/H$ and
+their joint distribution has full support on the open simplex of
+positive spacings of sum one.
+
+In E the order of the lengths is fixed once the discrete sample is
+chosen. Thus the mean absolute difference of two real lengths is
+$\mathbb E_{\rm E}|D_i-D_j|/H$. In V the real lengths are sums of the
+spacings in their respective intervals. The conditional mean absolute
+difference is at least $|D_i-D_j|/H$, with \textbf{strict} inequality
+whenever neither interval contains the other. Indeed then spacings
+exclusive to either interval exist and making either one dominant
+gives both signs with positive probability.
+
+For incomparable edges at distinct parents, neither edge pinned, keep
+all data outside their two descendant subtrees generic. The two
+parent ranks can be taken distinct, since they are distinct linear forms or
+distinct fixed endpoints. Choose both lengths sufficiently short
+to give disjoint intervals, decreasing further below them. All
+inequalities are strict on a relatively open set of positive measure.
+Consequently (1) holds. This proves $2\Rightarrow3$ and completes
+the theorem.
+
+
+\section{A more general comparison}
+
+For every nonempty edge set $S$, the expected maximum length in V
+is at most that in E, and the expected minimum is at least that in E.
+The same is true of sums of the $j$ largest and the $j$ smallest
+lengths in $S$, respectively. For example the sum of the $j$ largest
+is a maximum of linear functions. Apply conditional Jensen in V as
+in \S{}1. In E the ordering is fixed and hence there is equality in that
+step. More generally the argument works for every convex positively
+homogeneous function linear on each length-order cone.
+
+One can exchange the roles for analogous functions of the \textbf{vertex}
+ranks. Conditional on the discrete E order, the alternating real sums
+have conditional means $F(v)/H$. In V the vertex order is fixed.
+Thus the expected sum of the $j$ largest vertex ranks in any subset
+is at most as large in E as in V.
+
+
+\section{Exact loss in sorting}
+
+For a V order let $I_i$ be the set of unit gaps in the interval of
+edge $i$. For a pair of edges put $a=|I_i\setminus I_j|$,
+$b'=|I_j\setminus I_i|$. Define
+
+\begin{equation*}
+ \delta(a,b')=2\min(a,b')-
+    \sum_{u=0}^{a-1}\sum_{v=0}^{b'-1}
+    \binom{u+v}{u}2^{-u-v}.
+\end{equation*}
+
+Then the E minus V difference in (1) is exactly
+$\mathbb E_{\rm V}\delta(a,b')$.
+
+To see this, take the $H$ spacings in \S{}1 proportional to independent
+mean-one exponentials. This gives the uniform simplex, independently
+of the total, by changing variables to the total and the proportions
+(the Jacobian contributes the total to power $H-1$). The total has
+mean $H$. Thus after multiplication by $H$ the conditional absolute
+difference is $\mathbb E|X_a-Y_{b'}|$, where $X_a,Y_{b'}$ are independent
+sums of $a,b'$ exponentials. The survival function for $X_a$ is
+$e^{-t}\sum_{u<a}t^u/u!$ for $t\ge0$, by induction using convolution,
+with the empty sum when $a=0$. Integrating the product of the survival
+functions gives $\mathbb E\min(X_a,Y_{b'})$. Subtracting $|a-b'|$
+from the expected absolute difference gives the displayed formula.
+
+Write $L_1\le\cdots\le L_m$ for the sorted V lengths and
+$P_k=\#\{i:D_i\le k\}$. Then
+
+\begin{equation*}
+ \mathbb E_{\rm V}\sum_{k=1}^m(L_k-k)^2
+ =\sum_{k=1}^m\operatorname{Var}_{\rm V} P_k
+ =\sum_{i<j}\mathbb E_{\rm V}\delta(|I_i\setminus I_j|,|I_j\setminus I_i|).
+ \tag{2}
+\end{equation*}
+
+The first equality uses $\mathbb E_{\rm V}P_k=k$ and the pointwise
+identity $\sum_k (P_k-k)^2=\sum_k (L_k-k)^2$. Expand the left using
+$P_k^2=\sum_{i:L_i\le k}(2i-1)$ and sum over $k$ to obtain the right. To see the cancellation
+explicitly, $P_k$ contributes one for each $i$ with $k\ge L_i$.
+Consequently
+\begin{equation*}
+ \sum_k(P_k^2-2kP_k)
+ =\sum_i\left((2i-1)(m+1-L_i)-m(m+1)+L_i(L_i-1)\right).
+\end{equation*}
+The constant terms cancel on summation, leaving
+$\sum_i(L_i^2-2iL_i)$. Adding $\sum_i i^2$ proves the identity.
+For the second equality sum (1) with its exact losses over all
+unordered pairs. Their total absolute difference on any sample is
+$\sum_k P_k(m-P_k)$ by counting separating cuts. In E this uses
+$P_k=k$ exactly.
+
+
+\section{Sharp support cost with a prescribed edge}
+
+If $m\ge2$ an average of length histograms as in \S{}1 needs at most
+$m-1$ distinct supporting histograms. They have total $m$ and last
+entry one, so the affine dimension is at most $m-2$. Eliminate
+affine dependencies from the finite convex combination.
+
+This bound is sharp even if V is enlarged to all vertex bijections
+with the same prescribed endpoints and with all edges pointing up
+from even to odd depth. For $m\ge3$ take $ob,oy,bx$ and $m-3$
+private leaves at $x$, with $F(o)=0,F(b)=m$. Write $j=F(y)$.
+The orientation forces $F(x)=1$ for $j>1$ and $F(x)=2$ for $j=1$.
+Every such order lies in V. When $m=3$ this is the
+opening example. For $j>1$ the private leaves occupy
+$[2,m-1]\setminus\{j\}$, giving every length from one to $m-2$
+except $j-1$. The edge $bx$ adds $m-1$ and $oy$ adds $j$.
+For $j=1$ the private leaves occupy $[3,m-1]$, giving lengths
+one through $m-3$, while $bx$ adds $m-2$. In both cases $ob$
+supplies the maximum. Relative to the all-ones vector the
+histogram is
+
+\begin{equation*}
+  e_j-e_{j-1} \quad (2\le j\le m-1),\qquad e_1-e_{m-1}\quad(j=1).
+\end{equation*}
+
+These differences around a cycle sum to zero. Coordinate equality
+forces the same weight $1/(m-1)$ on every choice of $j$, including
+when one uses arbitrary real probabilities. Thus an equal-weight
+multiset also needs a multiple of $m-1$ orders.
+
+For $m\ge5$ even dropping the orientation altogether cannot give a
+single graceful bijection \textbf{with these endpoints}. If $F(x)=1$ the
+display excludes it. Otherwise length $m-1$ forces $j=m-1$.
+The leaves at $x$ and their parent now lie in $[1,m-2]$, so length
+$m-2$ forces $F(x)=2$. Its neighbors at 1 and 3 give a collision.
+
+
+\section{Where the averaging stops}
+
+Even with a free root, V and E need not have a common discrete sample.
+The three arms of length three from one center already fail, as can
+be checked by the following finite recurrence. Choose the root at
+distance zero, one, two or three from the center. At each stage
+assign the next largest length to any unassigned edge whose parent
+is already reached, in the direction determined by parity. Start
+with the root at zero. This generates each decreasing assignment
+once, since the next largest edge must have all its ancestors
+assigned. At a completed assignment test whether the ten ranks
+are distinct. Across the four choices the accompanying script
+visits 2,600 complete assignments and finds none injective.
+Its ordinary graceful labeling has center 0 and arms $(7,1,5)$,
+$(8,3,2)$ and $(9,6,4)$. The last step on each of the last two arms
+breaks the alternation. This is a restriction on the two experiments,
+not a failure of GTC.
+
+
+\part*{II. Rounding a fixed assignment}
+
+Take a tree with $M$ edges. Assign distinct lengths $1,\ldots,M$,
+strictly decreasing along paths from a root. One may integrate these
+lengths with either sign at each step from root rank zero. A valid
+placement stays in $[0,M]$. A bijective placement is graceful.
+
+\textbf{Theorem.} For every $s\ge1$ there is a tree of maximum degree three
+with $M=32760s$ edges and such a length assignment with two valid
+placements. Together the placements use every rank exactly twice.
+They use the \textbf{same length on each named edge}. Still, every
+injective placement on $[0,M]$ changes the lengths of at least $s$
+named edges. This allows changing the root, signs and order freely.
+The tree has a graceful labeling changing just $4s$ lengths and a decreasing graceful
+labeling changing $5s$ lengths.
+
+In particular, exact fractional rank balance, even in two rows on
+one fixed decreasing assignment, need not allow a repair changing
+$o(M)$ lengths. The result concerns an \textbf{arbitrary given assignment}.
+It does not rule out choosing a better one. The two rows permit
+either sign, whereas the uniform local laws
+use the alternating signs and vary the assignment.
+
+There is a useful scale issue. A bad local assignment placed
+inside a long interval might admit a repair using ranks from outside
+its intended block. We prevent that escape by making every local
+length a multiple of the same large integer. Congruence then leaves
+room for only the original number of ranks, even if the entire piece
+moves. This is the reason for spacing the reserved paths as below.
+
+We give the small obstruction first, then a general way to pack
+a linear number of independent copies. The packing works with any
+local size $b$. It preserves a descending order on all edges outside
+the copies, and allows the same condition inside whenever the chosen
+local lengths descend.
+
+
+\section{Seventeen fixed lengths}
+
+Number the vertices $0,\ldots,17$. The first row gives the parent
+of each nonzero vertex. The next four rows give its rank. Vertex 0
+has rank 0 throughout.
+
+\begin{center}\small\begin{verbatim}
+vertex    1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17
+parent    0  0  0  2  2  4  3  3  5  4  6 11 12  8 13 13  9
+A        17 16 15  2  3 14  4  5 12 10  7  1  6  1  9  8 11
+B        17 16 15  2  3 14  4  5 12 10  7 13  8  9 11  6 13
+F        17 16 15  2  3 14  4  5 12  9  6  8 13  1 10  7 11
+H        17 16 15  2  3 14  5 11 12 13  7  1  6 10  9  8  4
+\end{verbatim}\end{center}
+
+Both A and B have length $18-i$ on edge $i$, and their combined
+rank counts are two. Row F is bijective and exchanges lengths on
+edges $10,11$ and on edges $12,16$, giving a graceful tree. Row H is also
+graceful, changes lengths at edges $7,8,10,14,17$, and still has
+strictly decreasing lengths away from vertex 1.
+
+Suppose there were a bijective realization of all the original
+lengths. By complementation its first edge runs from 0 to 17.
+Through vertex 11 the ranks shown in A are forced, since the
+other step exits the interval or meets a used vertex. The six remaining
+ranks are $1,6,8,9,11,13$. If vertex 12 takes 1, vertices 13 and 15
+must take 6 and 9. Vertex 14 then needs 1 or 9. If vertex 12 takes
+13, vertices 13 and 15 must take 8 and 11. Vertex 17 then needs
+11 or 13. Both cases are impossible.
+
+In row F the four changed lengths are a permutation of the
+old four, and similarly for the five changes in H. Thus after scaling,
+each repair still covers exactly the reserved set of lengths. The
+root of the piece, vertex 1, has degree one. All other degrees are
+at most three by the parent list.
+
+Rooting this piece instead at \textbf{vertex 1}, a leaf, still gives
+strict decrease of the original lengths away from it. Complement
+the displayed ranks to put this leaf at zero.
+
+
+\section{A packing statement for arbitrary local size}
+
+Let $b,s\ge1$ and put
+\begin{equation*}
+ W=(b+1)s,\qquad C=104W,\qquad G=52W,\qquad M=bC+G,
+ \qquad c_i=C+3i\quad(0\le i<s).
+\end{equation*}
+
+There is a graceful subcubic tree on $[0,M]$ with a path starting
+$0,M,1,M-1,\ldots$ and a separate pendant path of $b$ edges at each
+of $0,\ldots,s-1$. Path $i$, including its base, has exactly the ranks
+\begin{equation*}
+       i+jc_i\quad(0\le j\le b)
+\end{equation*}
+and edge lengths $jc_i$ for $1\le j\le b$. Every edge length decreases
+strictly from the root zero along its path. No outside edge touches
+a nonbase vertex of a pendant path.
+
+Hence one may replace each path independently by any gracefully
+labeled $b$-edge tree with the chosen base at local rank zero, using
+the indicated scaling and translation. A subcubic replacement with
+a leaf at the base keeps the whole tree subcubic. The same replacement
+works for two rows with common lengths and doubled rank counts.
+Strict decrease is retained if imposed in the pieces.
+
+
+\subsection*{Start the tree}
+
+Write $q=3W$, $S=s+q$. Use the initial path on the $2S$ ranks
+$0,M,1,M-1,\ldots,S-1,M-S+1$. Its lengths have \textbf{deficits} $h=M-d$
+from 0 through $2S-2$. Give the first $s$ low ranks the indicated
+pendant paths, in local order $0,b,1,b-1,\ldots$.
+Give low rank $s+i$ one extra leaf at $a_i$, $0\le i<q$. Starting
+at $a_{-1}=6W-4$, take $a_i=a_{i-1}+4$, increasing it by one if
+$a_i-1-i$ is an earlier $a_j$ with $0\le j<i$. The extra increment
+always works since the earlier ranks have spacing at least four.
+Thus $6W\le a_i<21W$. The lengths $a_i-s-i$ are positive, strictly
+increasing and below $21W$.
+
+Call $\min(x,M-x)$ the depth of a rank $x$. The depths of the
+nonbase path ranks outside the initial path are the following groups,
+with $w_j=3j+1$.
+\begin{equation*}
+\begin{array}{ll}
+ jC+w_j i & 1\le j\le b/2,\\
+ (b-j)C+G-w_j i & b/2<j\le b .
+\end{array}                                                     \tag{3}
+\end{equation*}
+Within a group the depth spacing is at least four and its width is
+less than $3W$. These groups are disjoint, lie above $21W$ and
+are at distance at least $23W$ from the midpoint.
+Indeed $M/2=52bW+26W$. For even $b$ the nearest low
+group begins $26W$ below the midpoint and advances by less
+than $3W$. For odd $b$ the nearest high group begins $26W$
+below the midpoint in depth and moves to smaller depths. All
+other groups are further away. Their successive depth centers
+are $52W$ apart. The lowest group begins no lower than $49W$
+in depth. The path lengths
+outside the initial path have deficits
+\begin{equation*}
+                    (b-j)C+G-3ji \quad(1\le j\le b).            \tag{4}
+\end{equation*}
+Thus the initial tree is injective with distinct lengths, decreasing
+from zero. Each length band $jc_i$ is contained in $[jC,jC+3W)$
+with positive step $3j$ as $i$ varies. It misses the short extra
+leaf lengths. The smallest deficit in (4) is at least $49W$, and the extra
+leaf deficits are above $M-21W$. We call the ranks at (3) and at
+the $a_i$ \textbf{protected}, as they must receive no more edges.
+
+
+\subsection*{Complete in sorted order}
+
+Process the vacancies in increasing depth $z$, pairing them with
+the unused deficits $h$ in increasing order. This is the order of the
+sorted completion criterion~\cite{sorted}. At a given
+depth choose the order of two vacancies later. Each depth from $S$
+through $M/2$ occurs, twice except for the protected depths and
+the midpoint, which occur once. Set $e=h-z$ for each entry.
+We will give a vacancy of depth $z$ a parent of depth $e$ on the
+other side, yielding length $M-h$.
+
+The $e$'s are nondecreasing. They start at $S-1$ and end at $M/2-1$
+since length one is unused. At a given depth let $t=0$ on its
+first entry and $t=1$ on its second if present. If $r$ protected
+depths are strictly below $z$ and $l$ protected edges (pendant path
+and extra leaf edges) have deficit below $h$, then
+\begin{equation*}
+            h=2z-1-r+t+l,\qquad |h-2z|\le4W.                    \tag{5}
+\end{equation*}
+Indeed $2(z-S)-r$ vacancies precede the group and the first $2S-1$
+deficits are already taken. Both $r,l$ are at most $q+bs<4W$.
+
+Always $l\le r$. Before the last extra leaf depth, including that
+depth, $h\le46W$ so $l=0$. After it $r\ge3W>bs$, enough until
+$h>M-21W$. By then (5) gives $z>M/2-13W$, beyond every protected
+depth. Thus $e\le z$, with equality possible only on the second
+entry of a pair. In particular
+$e=z$ means that the edge of length $M-2z$ joins the two ranks
+at that depth. The midpoint itself has just one vacancy and
+may use either side for its parent. That entry can use the first as its parent.
+The first entry of the entire list will have the last high vertex
+of the initial path as its parent. All other parents will be earlier
+vacancies. Indeed the first depth $S$ has two entries, with $e$
+strictly increasing within any pair. This will give a tree by
+successive attachment, with decreasing lengths.
+
+
+\subsection*{Avoid protected vertices and bound the degree}
+
+Here are details on the ties in the construction. At a singleton
+depth $a_i$ the parent depth is $a_i-1-i$, outside the protected
+depths by construction. At a singleton in (3), let $u$ count the
+earlier depths \textbf{in its group}, starting at zero. Then
+\begin{equation*}
+                      e=z+s-1-u-q.                             \tag{6}
+\end{equation*}
+For the low group $jC+w_j i$ the earlier path groups number $2j-1$,
+while $2j$ groups of deficits (4) lie below $h$. For the high
+group with $k=b-j$, the counts are $2k$ and $2k+1$ respectively.
+In both cases (5) locates $h$ within $10W$ of $2jC$ or $2kC+2G$,
+which justifies these counts and excludes the extra leaf deficits.
+Here is the arithmetic behind these counts. The centers
+of the path deficit bands are $kC+G$ for $0\le k<b$, with
+offset in $(-3W,0]$. The centers $2jC$ and $2kC+2G=(2k+1)C$
+are halfway between successive possible band centers, counting
+also the first and last exterior gaps. Their distance from the
+nearest such band is at least $49W$. At the upper end they
+are at most $bC=M-52W$, so no extra leaf deficit intervenes.
+Subtracting the $q$ small protected depths and the $u$ earlier
+members of the present group from the net excess of one path
+band gives (6). The subtraction is at least $3W-s+1>(3b+1)(s-1)$, so
+the parent depth is below the entire group and clear of all other
+protected depths. The midpoint singleton also has unprotected
+parent depth.
+
+There are at most three entries at any joint value of $e$. Within
+a pair $e$ increases, and the isolated singleton depths are separated
+by at least four. A triple consists of a last entry, a singleton,
+and a first entry, in that order. To justify the triple description, two consecutive entries
+can have the same parent depth only if the child depth and deficit
+both increase by exactly one. Thus four entries with a common parent
+depth would need two successive singleton depths in the middle.
+They cannot occur. The parent depths of the singletons
+are spaced by at least three, using the increments of $a_i$ and
+(6). The midpoint cannot be the middle of a triple.
+
+In any pair the two parents must be on opposite sides. The choice
+of the first vacancy gives either order of the sides.
+
+\par\noindent$\bullet$ At depth $e=S-1$ choose the high parent. At any protected depth
+  $e$ choose the unprotected side for each occurrence.
+\par\noindent$\bullet$ In each triple send at least one of the two outer entries to the
+  side opposite the singleton's parent.
+
+These instructions are compatible. To see the spacing in the first
+rule, whenever one parent depth of a pair is protected or $S-1$, the
+two parent depths in that pair are consecutive. Indeed $|h-2e|\le4W$
+by (5). For protected $e$ in (3) the deficit is within $10W$ of
+$2jC$ or $2kC+2G$, at distance more than two from every used deficit.
+For $a_i$ it is between $8W$ and $46W$, also clear. For $S-1$
+this is the initial pair itself. Thus no pair receives two demands
+from the first rule.
+
+For a triple with middle depth $z$, the two outer entries belong to
+pairs whose other parent depths are $e-1,e+1$. Indeed the singleton
+deficit $h$ is clear of used deficits by at least three on either
+side, using $|h-2z|\le4W$ with the same estimates. The value $e$
+is unprotected. At most one of $e-1,e+1$ can be protected or $S-1$,
+so at least one pair is free. A pair cannot participate in two triples
+since the respective singleton depths would be only two apart.
+This proves compatibility.
+More explicitly, first impose all forced side choices on pairs.
+For each triple whose two outside choices have not yet ensured
+both parent sides, choose one of its free pairs and prescribe its
+order accordingly. No later triple will use the same pair. Order
+all remaining pairs arbitrarily. When a parent depth has just one
+unprotected side it can occur at most twice, since it cannot be
+the parent depth of a singleton in a triple.
+
+No rank receives more than two children in this completion, since
+a triple uses both sides. Apart from the first high parent used,
+no vertex of the starting tree receives a child. The initial low vertices have at most two
+path neighbors and exactly one added branch each. The last high
+vertex initially has degree one. Every later vacancy acquires one
+parent and at most two children. Thus the maximum degree is three. This proves the packing statement.
+
+
+\section{Linear loss}
+
+Use $b=17$ and the piece in Section 6 in every position, with vertex 1 at
+the base. Rows A and B give the two placements, and rows F and H give
+the graceful repairs. Here $M=32760s$.
+
+For \textbf{any} injective placement keeping all the lengths in copy $i$,
+its 18 ranks must be congruent modulo $c_i$, by connectivity. Since
+$M<18c_i$, the only possibility is a translated progression of
+18 consecutive multiples. Subtract its minimum and divide by $c_i$.
+This contradicts Section 6, even if the new position of the base is free.
+Each copy therefore forces a change. The copies are edge disjoint,
+which proves the bound.
+
+
+\section{Verification}
+The first script compares the two experiments by separate permutation
+filters on all 325 rooted choices on the 47 shapes of orders two through
+eight. It found 48,666 assignments of each type, 4,044 agreeing pinned
+joint histograms, 10,792 pair equalities and 4,230 strict comparisons.
+It checked the exact losses and the sorting identity at every pin.
+The script also tests the sharp support family and the three-arm example.
+Its additional five example trees are individual tests only. We make
+no classification claim from those five.
+
+The packing script checks the small assignment over all $2^{16}$ choices
+of signs after orienting the longest edge. It reconstructs 40 trees
+with 1,105,728 edges in total, testing both inventories, connectivity,
+protection, degree and strict decrease. At $b=17$ it compares the two
+rows and the four-change repair on every embedded copy. The five-change
+repair is checked locally. Scaling preserves its strict inequalities
+since every entering edge at the base is longer than every local length.
+
+\section*{Proof status and contributions}
+Akram Younso directed the project. AI agents developed the mathematical
+arguments, wrote the exposition and implemented the checks. No independent
+human verification is claimed. The proofs above are mathematical arguments.
+The accompanying Lean file checks the local obstruction and arithmetic for the scaled copies. It does not formalize the probability laws or the global packing algorithm. The executable experiments test finite instances.
+\begin{thebibliography}{99}
+
+\bibitem{almost} A. Adamaszek, P. Allen, C. Grosu and J. Hladk\'y.
+\href{https://arxiv.org/abs/1608.01577}{Almost all trees are almost graceful}, 2016.
+\bibitem{dumas} J. Dumas. \href{https://aixiv.online/html/2612.03218v2}{Almost all trees are graceful}. aiXiv 2612.03218v2, 2026.
+\bibitem{stanley} R. P. Stanley. \href{https://math.mit.edu/~rstan/pubs/pubfiles/66.pdf}{Two poset polytopes}. Discrete and Computational Geometry 1 (1986), 9--23.
+\bibitem{pyke} R. Pyke. \href{https://doi.org/10.1111/j.2517-6161.1965.tb00602.x}{Spacings}. Journal of the Royal Statistical Society B 27 (1965), 395--436.
+\bibitem{sorted} A. Younso (project director). \href{https://aixiv.science/abs/aixiv.261213.000021}{Optimal completion of partially labeled trees}. aiXiv, 2026.
+
+\end{thebibliography}
+\section*{Research support}
+We welcome support for continued mathematical research, especially
+access to computational resources for proof search, independent
+verification and formalization. Interested laboratories can contact
+the project director at the address above.
+\end{document}
